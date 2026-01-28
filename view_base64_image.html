@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complexity Graph Viewer</title>
+</head>
+<body>
+    <h2>Paste your base64 image string below:</h2>
+    <textarea id="b64" rows="10" cols="80"></textarea><br>
+    <button onclick="showImage()">Show Image</button>
+    <div id="output" style="margin-top:20px;"></div>
+    <script>
+    function showImage() {
+        var b64 = document.getElementById('b64').value.trim();
+        if (b64) {
+            document.getElementById('output').innerHTML = '<img src="data:image/png;base64,' + b64 + '" style="max-width:600px;max-height:400px;" />';
+        } else {
+            document.getElementById('output').innerHTML = '<span style="color:red;">Please paste a base64 string.</span>';
+        }
+    }
+    </script>
+</body>
+</html>
